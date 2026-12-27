@@ -53,20 +53,6 @@ A pasta `dados_brutos/` fica fora do git (`.gitignore`). Precisa de `bash`, `cur
 
 Para acrescentar um indicador do Banco Mundial, adicione o código em `scripts/indicadores.py` e rode os dois comandos.
 
-## Publicar com GitHub + Vercel
-
-1. Crie um repositório no GitHub e envie esta pasta:
-   ```bash
-   git init
-   git add .
-   git commit -m "Atlas da Dependência Digital"
-   git branch -M main
-   git remote add origin https://github.com/<usuario>/<repositorio>.git
-   git push -u origin main
-   ```
-2. Na Vercel, escolha **Add New → Project**, importe o repositório e clique em **Deploy**. O `vercel.json` já define o preset “Other”, sem build e com a pasta `site/` como saída. Não é preciso mudar nada nas configurações.
-3. Cada `git push` na branch `main` publica uma versão nova.
-
 ### Atualização automática
 
 O workflow `.github/workflows/atualizar-dados.yml` roda no dia 5 de cada mês, ou manualmente em **Actions → Atualizar dados → Run workflow**. Ele baixa e reprocessa os dados e faz commit em `site/data` se algo mudou; a Vercel publica em seguida. No GitHub, confirme em **Settings → Actions → General → Workflow permissions** que está marcado **Read and write permissions**.
