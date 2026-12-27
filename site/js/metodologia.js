@@ -1,8 +1,11 @@
 /* Fontes, método, citação e catálogo de outras bases. */
 A.views.metodologia = (() => {
   const {$, esc} = A;
-  // Para assinar o Atlas, preencha AUTORIA (ex.: 'SOBRENOME, Nome'). Vazio = entrada pelo título, como pede a NBR 6023.
-  const AUTORIA = '';
+  // Dados da obra para a citação. Ao lançar uma versão nova no Zenodo, atualize VERSAO, DOI e ANO (e CITATION.cff).
+  const AUTORIA = 'REINIS, Oliver';
+  const TITULO = 'Atlas da Dependência Digital: dados abertos sobre a dependência digital e tecnológica do Brasil e da América Latina';
+  const VERSAO = '1.0', ANO = 2026, DOI = '10.5281/zenodo.25690439';
+  const SITE = 'https://atlas-dependencia-digital.vercel.app';
   const MESES = ['jan.', 'fev.', 'mar.', 'abr.', 'maio', 'jun.', 'jul.', 'ago.', 'set.', 'out.', 'nov.', 'dez.'];
   const FONTES = [
     // [nome, url, âmbito, o que mede, acesso]
@@ -44,14 +47,13 @@ A.views.metodologia = (() => {
 
   function abrir() {
     if (pronto) return;
-    const hoje = new Date(), ano = hoje.getFullYear(), ac = dataABNT(hoje);
-    const url = location.origin + location.pathname;
+    const hoje = new Date(), ac = dataABNT(hoje);
     const g = A.meta.gerado_em; const [gy, gm, gd] = g.split('-').map(Number);
     $('mt-data').textContent = `Dados processados em ${dataABNT(new Date(gy, gm - 1, gd))}.`;
     $('mt-reg').innerHTML = Object.entries(A.meta.regioes).map(([r, l]) => `<p><b>${esc(r)}</b>: ${esc(A.ordenar(l).map(A.nome).join(', '))}.</p>`).join('');
-    const abnt = `${AUTORIA ? AUTORIA + '. Atlas' : 'ATLAS'} da Dependência Digital: dados abertos sobre a dependência digital e tecnológica do Brasil e da América Latina. [S. l.], ${ano}. Disponível em: ${url}. Acesso em: ${ac}.`;
+    const abnt = `${AUTORIA}. ${TITULO}. Versão ${VERSAO}. [S. l.]: Zenodo, ${ANO}. DOI: ${DOI}. Disponível em: ${SITE}. Acesso em: ${ac}.`;
     $('mt-abnt').textContent = abnt;
-    const bib = `@misc{atlas_dependencia_digital_${ano},\n  title = {Atlas da Dependência Digital: dados abertos sobre a dependência digital e tecnológica do Brasil e da América Latina},\n  year = {${ano}},\n  howpublished = {\\url{${url}}},\n  note = {Acesso em: ${ac}}\n}`;
+    const bib = `@software{reinis_${ANO}_atlas,\n  author = {Reinis, Oliver},\n  title = {${TITULO}},\n  year = {${ANO}},\n  version = {v${VERSAO}},\n  publisher = {Zenodo},\n  doi = {${DOI}},\n  url = {https://doi.org/${DOI}}\n}`;
     $('mt-copy-abnt').onclick = () => A.copiar(abnt, 'Referência copiada');
     $('mt-copy-bib').onclick = () => A.copiar(bib, 'BibTeX copiado');
     $('mt-bases').textContent = [

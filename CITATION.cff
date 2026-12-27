@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "Se usar o Atlas da Dependência Digital em um trabalho, cite-o com os metadados abaixo e cite também as bases originais dos dados (OMC/OCDE, Banco Mundial, ONU e TeleGeography)."
+type: software
+title: "Atlas da Dependência Digital: dados abertos sobre a dependência digital e tecnológica do Brasil e da América Latina"
+authors:
+  - family-names: Reinis
+    given-names: Oliver
+    affiliation: VoozzDigital
+version: "1.0"
+date-released: "2026-12-27"
+doi: 10.5281/zenodo.25690439
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25690439
+    description: "DOI da versão 1.0 no Zenodo"
+  - type: doi
+    value: 10.5281/zenodo.25690438
+    description: "DOI de todas as versões (aponta sempre para a mais recente)"
+repository-code: "https://github.com/voozzdigital/atlas-dependencia-digital"
+url: "https://atlas-dependencia-digital.vercel.app"
+license: MIT
+keywords:
+  - dependência digital
+  - colonialismo digital
+  - economia digital
+  - América Latina
+  - Brasil
+  - dados abertos
+  - comércio de serviços

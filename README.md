@@ -59,4 +59,12 @@ O workflow `.github/workflows/atualizar-dados.yml` roda no dia 5 de cada mês, o
 
 ## Licença e citação
 
-Os dados pertencem às fontes originais (OMC/OCDE, Banco Mundial, ONU, TeleGeography). Ao reutilizá-los, cite essas fontes. A página **Fontes e método** do site gera a referência ABNT e o BibTeX. Para assinar a obra, edite `AUTORIA` em `site/js/metodologia.js`.
+O código está sob a [licença MIT](LICENSE). Os dados pertencem às fontes originais (OMC/OCDE, Banco Mundial, ONU, TeleGeography); ao reutilizá-los, cite essas fontes.
+
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25690439.svg)](https://doi.org/10.5281/zenodo.25690439)
+
+Para citar o Atlas (ABNT):
+
+> REINIS, Oliver. **Atlas da Dependência Digital**: dados abertos sobre a dependência digital e tecnológica do Brasil e da América Latina. Versão 1.0. [S. l.]: Zenodo, 2026. DOI: 10.5281/zenodo.25690439. Disponível em: https://atlas-dependencia-digital.vercel.app.
+
+O arquivo [CITATION.cff](CITATION.cff) traz os mesmos dados; o GitHub o usa no botão **Cite this repository**, que gera APA e BibTeX. A página **Fontes e método** do site também gera a referência ABNT e o BibTeX. Ao lançar uma versão nova no Zenodo, atualize versão, DOI e data em `CITATION.cff` e no início de `site/js/metodologia.js`.
