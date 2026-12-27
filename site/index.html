@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atlas da Dependência Digital</title>
+<meta name="claude:search" content="Ferramenta aberta de dados sobre a dependência digital e tecnológica do Brasil e da América Latina, para curiosos, jornalistas e pesquisadores. Permite explorar o comércio de serviços digitais por país, setor, parceiro e ano, comparar indicadores do Banco Mundial, ver a origem dos chips importados e os donos dos cabos submarinos, e baixar tudo em CSV. Fundo azul-marinho com gráficos de barras e linhas, abas por tema e página de metodologia com citação ABNT.">
+<meta name="description" content="Dados abertos sobre a dependência digital e tecnológica do Brasil e da América Latina: comércio de serviços digitais, royalties, chips, cabos submarinos, P&D e patentes. Explore, compare e baixe em CSV.">
+<meta property="og:title" content="Atlas da Dependência Digital">
+<meta property="og:description" content="Dados abertos sobre a dependência digital e tecnológica do Brasil e da América Latina.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a2540'/%3E%3Cpath d='M6 22h20M6 16h13M6 10h7' stroke='%238fd3ff' stroke-width='3.5' stroke-linecap='round'/%3E%3Ccircle cx='24' cy='10' r='3.5' fill='%23ff5c8a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/estilo.css">
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="top"><div class="in">
+ <a class="brand" href="#inicio"><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#0f3159"/><path d="M6 22h20M6 16h13M6 10h7" stroke="#8fd3ff" stroke-width="3.5" stroke-linecap="round"/><circle cx="24" cy="10" r="3.5" fill="#ff5c8a"/></svg>Atlas da Dependência Digital</a>
+ <nav class="tabs scroll" aria-label="Seções">
+  <a href="#inicio" data-v="inicio">Início</a>
+  <a href="#comercio" data-v="comercio">Comércio de serviços</a>
+  <a href="#indicadores" data-v="indicadores">Indicadores</a>
+  <a href="#hardware" data-v="hardware">Chips e equipamentos</a>
+  <a href="#infraestrutura" data-v="infraestrutura">Cabos submarinos</a>
+  <a href="#metodologia" data-v="metodologia">Fontes e método</a>
+ </nav>
+</div></header>
+
+<div id="loading">Carregando dados… <span id="prog"></span></div>
+
+<main>
+
+<!-- ===================== INÍCIO ===================== -->
+<section id="v-inicio" hidden>
+ <div class="band"><div class="wrap">
+  <h1 id="i-h">Quanto da economia digital latino-americana passa pelo exterior?</h1>
+  <p class="lead">O Atlas da Dependência Digital reúne dados abertos para medir a dependência tecnológica do Brasil e da América Latina: para onde vão os serviços digitais exportados e de onde vêm os importados, quanto se paga em royalties, de onde vêm os chips, quem é dono dos cabos que ligam a região à internet e quanto se investe em pesquisa.</p>
+  <h3 id="i-sub">Quanto dos serviços que cada região exporta fica dentro dela</h3>
+  <div class="ctl">
+   <div class="f"><span class="lbl">Setor</span><div class="seg" id="i-med" role="group" aria-label="Setor"></div></div>
+   <div class="f"><label for="i-ano">Ano</label><select id="i-ano"></select></div>
+  </div>
+  <div class="rows" id="i-bars" aria-live="polite"></div>
+  <p class="note" style="margin-top:10px"><span class="dot s-in"></span>fica na própria região <span class="dot s-na" style="margin-left:10px"></span>vai para a América do Norte (EUA, Canadá, México) <span class="dot s-out" style="margin-left:10px"></span>vai para o resto do mundo. Regiões da OMC. Fonte: OMC e OCDE, BaTIS.</p>
+  <div class="figs" id="i-figs"></div>
+ </div></div>
+ <div class="band alt"><div class="wrap">
+  <h2>O que dá para investigar aqui</h2>
+  <div class="grid3">
+   <a class="card" href="#comercio"><h3>Comércio de serviços</h3><p>Exportações e importações de software, nuvem, telecomunicações, royalties e outros serviços de cada país latino-americano, por parceiro, de 2005 a 2025.</p></a>
+   <a class="card" href="#indicadores"><h3>Indicadores</h3><p>Séries do Banco Mundial sobre propriedade intelectual, bens de tecnologia, P&amp;D, patentes e conectividade, com comparação entre países.</p></a>
+   <a class="card" href="#hardware"><h3>Chips e equipamentos</h3><p>De onde vêm os chips, computadores, celulares e máquinas para semicondutores que dez países da região importam.</p></a>
+   <a class="card" href="#infraestrutura"><h3>Cabos submarinos</h3><p>Os cabos internacionais que chegam à região, quando entraram em operação e quem é dono deles.</p></a>
+   <a class="card" href="#metodologia"><h3>Fontes e método</h3><p>Definições, composição das regiões, limitações, catálogo de outras bases e como citar.</p></a>
+  </div>
+  <p class="note" style="margin-top:18px">Todas as tabelas podem ser baixadas em CSV, e o link de cada visão guarda os filtros escolhidos.</p>
+ </div></div>
+</section>
+
+<!-- ===================== COMÉRCIO ===================== -->
+<section id="v-comercio" hidden>
+ <div class="band"><div class="wrap">
+  <h2 id="c-h">Comércio de serviços</h2>
+  <p>Valores bilaterais equilibrados do BaTIS (OMC e OCDE), em dólares correntes. Escolha país, fluxo, setor e ano.</p>
+  <div class="ctl">
+   <div class="f"><label for="c-pais">País</label><select id="c-pais"></select></div>
+   <div class="f"><label for="c-fluxo">Fluxo</label><select id="c-fluxo"><option value="X">Exportações</option><option value="M">Importações</option></select></div>
+   <div class="f"><label for="c-setor">Setor</label><select id="c-setor"></select></div>
+   <div class="f"><label for="c-ano">Ano</label><select id="c-ano"></select></div>
+  </div>
+  <div class="figs" id="c-figs"></div>
+  <div class="grid2">
+   <div><h3 id="c-reg-h">Por região</h3><div id="c-reg"></div></div>
+   <div><h3 id="c-top-h">Principais parceiros</h3><div id="c-top"></div></div>
+  </div>
+  <div class="tools" id="c-tools"></div>
+ </div></div>
+ <div class="band alt"><div class="wrap">
+  <div class="grid2">
+   <div><h3 id="c-l1-h">Exportações e importações com o mundo</h3><div class="key" id="c-l1-k"></div><div class="chartbox"><svg class="chart" id="c-l1" role="img" aria-label="Exportações e importações ao longo do tempo"></svg></div><p class="note">Bilhões de US$ correntes.</p></div>
+   <div><h3 id="c-l2-h">Participação de cada região</h3><div class="key" id="c-l2-k"></div><div class="chartbox"><svg class="chart" id="c-l2" role="img" aria-label="Participação das regiões ao longo do tempo"></svg></div><p class="note">% do total do fluxo escolhido. A América do Norte inclui o México, que também é parte da América Latina.</p></div>
+  </div>
+ </div></div>
+ <div class="band"><div class="wrap">
+  <h2>Matriz mundial: quem vende para quem</h2>
+  <p>Exportações entre as regiões da OMC, em % do total exportado por cada região (linha). A diagonal é o comércio dentro da própria região.</p>
+  <div class="ctl">
+   <div class="f"><label for="m-med">Setor</label><select id="m-med"><option value="DDS">Serviços entregáveis digitalmente</option><option value="SI">Telecomunicações, informática e informação</option><option value="SH">Propriedade intelectual</option><option value="S">Todos os serviços</option></select></div>
+   <div class="f"><label for="m-ano">Ano</label><select id="m-ano"></select></div>
+   <div class="f"><label for="m-modo">Mostrar</label><select id="m-modo"><option value="pct">% da linha</option><option value="abs">US$ bilhões</option></select></div>
+  </div>
+  <div class="scroll"><table class="heat" id="m-tab"></table></div>
+  <div class="tools" id="m-tools"></div>
+ </div></div>
+</section>
+
+<!-- ===================== INDICADORES ===================== -->
+<section id="v-indicadores" hidden>
+ <div class="band"><div class="wrap">
+  <h2 id="k-h">Indicadores</h2>
+  <p id="k-desc">Séries do Banco Mundial (World Development Indicators), 1995–2025. Escolha um indicador e os países a comparar.</p>
+  <div class="ctl">
+   <div class="f" style="flex:1 1 320px"><label for="k-ind">Indicador</label><select id="k-ind"></select></div>
+   <div class="f"><label for="k-add">Adicionar país ou grupo</label><select id="k-add"></select></div>
+   <div class="f"><label for="k-desde">A partir de</label><select id="k-desde"><option>1995</option><option>2000</option><option>2005</option><option>2010</option><option>2015</option></select></div>
+  </div>
+  <div class="chips" id="k-chips"></div>
+  <div class="chartbox"><svg class="chart" id="k-chart" role="img" aria-label="Indicador ao longo do tempo"></svg></div>
+  <div class="tools" id="k-tools"></div>
+ </div></div>
+ <div class="band alt"><div class="wrap">
+  <div class="grid2">
+   <div><h3 id="k-rank-h">Ranking na América Latina e Caribe</h3><div id="k-rank"></div></div>
+   <div><h3>Países escolhidos: último dado e variação</h3><div class="scroll"><table class="stack" id="k-tab"></table></div></div>
+  </div>
+ </div></div>
+</section>
+
+<!-- ===================== HARDWARE ===================== -->
+<section id="v-hardware" hidden>
+ <div class="band"><div class="wrap">
+  <h2 id="h-h">Chips e equipamentos</h2>
+  <p>Origem das importações declaradas por dez países da região ao UN Comtrade. Cada barra mostra os cinco maiores fornecedores.</p>
+  <div class="ctl">
+   <div class="f"><label for="h-prod">Produto</label><select id="h-prod"></select></div>
+   <div class="f"><label for="h-ano">Ano</label><select id="h-ano"><option>2024</option><option>2019</option></select></div>
+  </div>
+  <div class="rows" id="h-rows"></div>
+  <div class="figs" id="h-figs"></div>
+  <div class="tools" id="h-tools"></div>
+  <p class="note">“Ásia n.e.” é a forma como o Comtrade registra Taiwan. A participação asiática considera os doze maiores fornecedores de cada país.</p>
+ </div></div>
+</section>
+
+<!-- ===================== INFRAESTRUTURA ===================== -->
+<section id="v-infraestrutura" hidden>
+ <div class="band"><div class="wrap">
+  <h2 id="n-h">Cabos submarinos</h2>
+  <p>Cabos internacionais com pouso na América Latina e Caribe, por ano de entrada em operação. Cada quadrado é um cabo; os mais claros são projetos anunciados.</p>
+  <div class="ctl">
+   <div class="f"><label for="n-pais">Pouso em</label><select id="n-pais"></select></div>
+   <div class="f"><label for="n-tipo">Tipo de dono</label><select id="n-tipo"><option value="">Todos</option><option value="bigtech">Com Big Tech</option><option value="latam">Só latino-americanos</option><option value="misto">Consórcio com sócio latino-americano</option><option value="estrangeiro">Outros estrangeiros</option></select></div>
+   <div class="f"><label for="n-busca">Buscar cabo ou dono</label><input type="search" id="n-busca" placeholder="Ex.: Google, Seabras"></div>
+  </div>
+  <div class="key"><span><span class="dot t-bigtech"></span>com Google, Meta, Amazon ou Microsoft</span><span><span class="dot t-latam"></span>só donos latino-americanos</span><span><span class="dot t-misto"></span>consórcio com sócio latino-americano</span><span><span class="dot t-estrangeiro"></span>outros donos estrangeiros</span></div>
+  <div class="yearcol" id="n-cols"></div>
+  <div class="yearax" id="n-ax"></div>
+  <div class="figs" id="n-figs"></div>
+  <div class="grid2">
+   <div><h3>Empresas com mais cabos na região</h3><div id="n-donos"></div></div>
+   <div><h3>Países da região com mais cabos</h3><div id="n-paises"></div></div>
+  </div>
+  <div class="tools" id="n-tools"></div>
+  <div class="scroll"><table class="stack"><thead><tr><th>Cabo</th><th>Ano</th><th>Pousos na região</th><th>Outros pousos</th><th>Donos</th></tr></thead><tbody id="n-list"></tbody></table></div>
+  <p class="note">Fonte: TeleGeography, Submarine Cable Map. Cabos domésticos e fluviais foram excluídos. A classificação por tipo de dono é do Atlas, feita pelos nomes dos proprietários.</p>
+ </div></div>
+</section>
+
+<!-- ===================== METODOLOGIA ===================== -->
+<section id="v-metodologia" hidden>
+ <div class="band"><div class="wrap">
+  <h2>Fontes, método e como citar</h2>
+  <p class="lead">Todos os números do Atlas vêm de bases públicas, baixadas pelas APIs oficiais e processadas por scripts abertos. <span id="mt-data"></span></p>
+
+  <h3>Bases usadas</h3>
+  <div class="scroll"><table class="stack"><thead><tr><th>Base</th><th>O que entra no Atlas</th><th>Cobertura</th><th>Acesso</th></tr></thead><tbody>
+   <tr><td><a href="https://www.wto.org/english/res_e/statis_e/gstdh_batis_e.htm">OMC e OCDE: Balanced Trade in Services (BaTIS)</a></td><td>Comércio bilateral de serviços por setor: aba Comércio e página inicial</td><td>200+ economias, 2005–2025</td><td>API SDMX da OCDE, sem chave</td></tr>
+   <tr><td><a href="https://databank.worldbank.org/source/world-development-indicators">Banco Mundial: World Development Indicators</a></td><td>Aba Indicadores</td><td>1995–2025</td><td>API sem chave</td></tr>
+   <tr><td><a href="https://comtradeplus.un.org">UN Comtrade</a></td><td>Aba Chips e equipamentos</td><td>10 países, 2019 e 2024</td><td>API pública de prévia</td></tr>
+   <tr><td><a href="https://www.submarinecablemap.com">TeleGeography: Submarine Cable Map</a></td><td>Aba Cabos submarinos</td><td>Cabos ativos e planejados</td><td>API pública</td></tr>
+  </tbody></table></div>
+
+  <h3>Definições</h3>
+  <p><b>Serviços entregáveis digitalmente</b> seguem a definição da OMC e da UNCTAD: serviços que podem ser prestados a distância por redes digitais. No Atlas, somam seis linhas da classificação BPM6: seguros e previdência (SF), financeiros (SG), propriedade intelectual (SH), telecomunicações, informática e informação (SI), outros serviços empresariais (SJ) e audiovisual (SK1). Ficam de fora saúde e educação a distância, que o BaTIS não separa.</p>
+  <p><b>Valores equilibrados</b> (BaTIS, ajuste “B”): o que um país declara exportar a outro raramente bate com o que o outro declara importar. O BaTIS concilia as duas declarações e estima os pares sem dado, o que permite comparar todos os países com o mesmo método. Para 2024–2025 muitos valores são estimativas da OMC e da OCDE.</p>
+  <p><b>Regiões</b> seguem a classificação da OMC, em que a América do Norte inclui o México. O agregado “América Latina e Caribe (soma)” soma os países latino-americanos e caribenhos, México incluído.</p>
+  <details><summary>Ver a composição das regiões</summary><div id="mt-reg"></div></details>
+  <p><b>Tipo de dono dos cabos</b>: “com Big Tech” quando Google, Meta, Amazon ou Microsoft aparece entre os donos; “só latino-americanos” quando todos os donos têm sede na região; “consórcio” quando há sócios da região e de fora. A lista de empresas latino-americanas está em <code>scripts/processar.py</code>.</p>
+
+  <h3>Limitações</h3>
+  <ul class="note" style="max-width:70ch;font-size:15px;line-height:1.6">
+   <li>O BaTIS é um modelo e não substitui as estatísticas nacionais. Para o Brasil, compare com o balanço de pagamentos do Banco Central.</li>
+   <li>O comércio de serviços registra onde a empresa vendedora é residente. Um serviço de nuvem faturado por uma filial local de empresa estrangeira não aparece como importação.</li>
+   <li>Dados de P&amp;D e pesquisadores têm defasagem (para o Brasil, até 2023 e 2014 no WDI).</li>
+   <li>A API de prévia do Comtrade limita a 500 registros por consulta; o Atlas guarda os doze maiores fornecedores.</li>
+  </ul>
+
+  <h3>Como citar</h3>
+  <p>ABNT (NBR 6023:2018):</p>
+  <pre id="mt-abnt"></pre>
+  <div class="tools"><button type="button" id="mt-copy-abnt">Copiar referência ABNT</button><button type="button" id="mt-copy-bib" class="ghost">Copiar BibTeX</button></div>
+  <details><summary>Referências ABNT das bases originais</summary><pre id="mt-bases"></pre></details>
+
+  <h3>Atualizar e reproduzir</h3>
+  <p>O código e os scripts estão no repositório do projeto. Para refazer os dados:</p>
+  <pre>bash scripts/baixar_dados.sh dados_brutos
+python3 -I scripts/processar.py dados_brutos site/data</pre>
+ </div></div>
+ <div class="band alt"><div class="wrap">
+  <h2>Outras bases para estudar a dependência digital</h2>
+  <p>Fontes do Brasil, da América Latina e internacionais que complementam o Atlas. As marcadas como pagas não têm dados abertos completos.</p>
+  <div class="ctl"><div class="seg" id="f-filtro" role="group" aria-label="Filtrar fontes"></div><div class="f"><label for="f-busca">Buscar</label><input type="search" id="f-busca" placeholder="Ex.: nuvem, patentes"></div></div>
+  <div class="scroll"><table class="stack"><thead><tr><th>Fonte</th><th>Âmbito</th><th>O que mede</th><th>Acesso</th></tr></thead><tbody id="f-list"></tbody></table></div>
+ </div></div>
+</section>
+
+</main>
+
+<footer class="band"><div class="wrap">
+ <p>Atlas da Dependência Digital: dados abertos de OMC e OCDE, Banco Mundial, UN Comtrade e TeleGeography. <span id="ft-data"></span> Os dados processados podem ser reutilizados citando as fontes originais. <a href="#metodologia">Fontes e método</a>.</p>
+</div></footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="js/base.js"></script>
+<script src="js/inicio.js"></script>
+<script src="js/comercio.js"></script>
+<script src="js/indicadores.js"></script>
+<script src="js/hardware.js"></script>
+<script src="js/infraestrutura.js"></script>
+<script src="js/metodologia.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

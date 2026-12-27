@@ -1,0 +1,6 @@
+dados_brutos/
+__pycache__/
+*.pyc
+.vercel/
+.claude/
+.DS_Store
